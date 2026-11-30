@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bangnet-admin-pwa-v8';
+const CACHE_NAME = 'bangnet-admin-pwa-v9';
 const APP_SHELL = [
   './',
   './index.html',
