@@ -314,7 +314,7 @@ const URL='https://wectusglyacjqtapyvpr.supabase.co',KEY='sb_publishable_0uDuEdD
 const sb=createClient(URL,KEY);const $=id=>document.getElementById(id);const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');let products=[];
 function msg(id,t){$(id).textContent=t}
 
-function openManualOrder(){
+function normalizeCustomerContact(value){return String(value??'').replace(/[\\s-]+/g,'').trim()}\ndocument.addEventListener('input',event=>{const field=event.target;if(field instanceof HTMLInputElement&&['moContact','oeContact'].includes(field.id)){const cleaned=normalizeCustomerContact(field.value);if(field.value!==cleaned){const start=field.selectionStart,end=field.selectionEnd,removedBefore=(field.value.slice(0,start).match(/[\\s-]/g)||[]).length;field.value=cleaned;const position=Math.max(0,start-removedBefore);field.setSelectionRange(position,position);}}});\nfunction openManualOrder(){
  let modal=$('manualOrderModal');
  if(!modal){
   modal=document.createElement('div');modal.id='manualOrderModal';modal.className='product-modal hidden';
@@ -363,7 +363,7 @@ async function saveManualOrder(e){
  const button=$('saveManualOrder');button.disabled=true;msg('manualOrderMessage','Memeriksa stok dan menyimpan pesanan…');
  const {data,error}=await sb.rpc('admin_create_manual_order',{
   p_customer_name:$('moName').value.trim(),
-  p_customer_contact:$('moContact').value.trim()||null,
+  p_customer_contact:normalizeCustomerContact($('moContact').value)||null,
   p_items:items,
   p_status:$('moStatus').value
  });
@@ -498,7 +498,7 @@ function ensureOrderEditor(){
   const valid=items.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&String(x.product_name||x.name||'').trim()&&Number.isInteger(Number(x.quantity))&&Number(x.quantity)>0&&Number.isFinite(Number(x.unit_price))&&Number(x.unit_price)>=0&&Number.isFinite(Number(x.subtotal))&&Number(x.subtotal)>=0);
   if(!valid){msg('oeMessage','Periksa item: nama, jumlah, harga satuan, dan subtotal harus valid.');return}
   const total=Number($('oeTotal').value);if(!Number.isSafeInteger(total)||total<0){msg('oeMessage','Total harus berupa angka rupiah bulat dan tidak negatif.');return}
-  const payload={customer_name:$('oeName').value.trim()||null,customer_contact:$('oeContact').value.trim()||null,order_items:items,total_amount:total,status:$('oeStatus').value,updated_at:new Date().toISOString()};
+  const payload={customer_name:$('oeName').value.trim()||null,customer_contact:normalizeCustomerContact($('oeContact').value)||null,order_items:items,total_amount:total,status:$('oeStatus').value,updated_at:new Date().toISOString()};
   const save=e.currentTarget.querySelector('button[type="submit"]');save.disabled=true;msg('oeMessage','Menyimpan perubahan…');
   const {error}=await sb.from('sales_orders').update(payload).eq('id',id);
   save.disabled=false;if(error){msg('oeMessage','Gagal menyimpan: '+error.message);return}
