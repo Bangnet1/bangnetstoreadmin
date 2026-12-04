@@ -295,12 +295,13 @@ th{background:#f8f9fb;color:#727b8b}
  .manual-order-actions button{width:100%}
 }
 
-.manager-subnav{display:none;flex-direction:column;gap:4px;margin:0 0 8px 14px;padding:7px 0 7px 10px;border-left:2px solid #e7ebf5}
-#managerMainNav.active~.manager-subnav{display:flex}
-.manager-subnav button{font-size:12px;font-weight:600;padding:9px 10px;border-radius:9px;color:#687187;background:transparent;text-align:left}
-.manager-subnav button:before{content:'›';display:inline-block;width:16px;color:#a0a6b8}
-.manager-subnav button.active{background:#edf2ff;color:#244bd1;box-shadow:none}
-@media(max-width:700px){.manager-subnav{display:none;flex:0 0 100%;flex-direction:row;overflow-x:auto;white-space:nowrap;margin:0;padding:4px 0 6px 8px;border-left:0;border-top:1px solid #e8ebf3}.manager-subnav button{flex:0 0 auto;min-width:max-content;padding:8px 10px;font-size:11px}#managerMainNav.active~.manager-subnav{display:flex}}
+/* Bangnet Manager submenu stays inside the left sidebar and only opens with its parent. */
+#app>nav.tabs #managerSubnav{display:none!important;flex:0 0 100%;flex-direction:column!important;align-items:stretch!important;gap:4px;width:100%;min-width:0;margin:2px 0 8px;padding:8px 0 8px 12px;border-left:2px solid #e7ebf5;box-sizing:border-box}
+#app>nav.tabs #managerMainNav.active+#managerSubnav{display:flex!important}
+#app>nav.tabs #managerSubnav button{display:flex!important;align-items:center;justify-content:flex-start;width:100%!important;min-width:0!important;min-height:38px;padding:8px 10px;border-radius:9px;color:#687187;background:transparent;font-size:12px;text-align:left;white-space:normal}
+#app>nav.tabs #managerSubnav button:before{content:'›';display:inline-block;flex:0 0 16px;color:#a0a6b8}
+#app>nav.tabs #managerSubnav button.active{background:#edf2ff;color:#244bd1;box-shadow:none}
+@media(max-width:700px){#app>nav.tabs #managerSubnav{display:none!important;flex:0 0 100%;flex-direction:column!important;overflow:visible;margin:0;padding:6px 0 6px 10px;border-left:2px solid #e8ebf3;border-top:0}#app>nav.tabs #managerMainNav.active+#managerSubnav{display:flex!important}#app>nav.tabs #managerSubnav button{width:100%!important;min-width:0!important;min-height:40px;text-align:left;white-space:normal}}
 </style></head><body>
 <header><strong>Bangnet Store · Admin</strong><button id="installApp" class="secondary hidden" type="button">Install Aplikasi</button><button id="logout" class="secondary hidden">Keluar</button></header>
 <main><section id="login" class="panel auth"><h2>Login Admin</h2><p class="muted">Masuk menggunakan akun admin Bangnet Store.</p><label>Email</label><input id="email" type="email" autocomplete="username" value="bangunwicaksono553@gmail.com"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Masuk</button><p id="loginMsg" class="muted"></p></section>
