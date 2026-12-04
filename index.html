@@ -316,7 +316,9 @@ const URL='https://wectusglyacjqtapyvpr.supabase.co',KEY='sb_publishable_0uDuEdD
 const sb=createClient(URL,KEY);const $=id=>document.getElementById(id);const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');let products=[];
 function msg(id,t){$(id).textContent=t}
 
-function normalizeCustomerContact(value){return String(value??'').replace(/[\\s-]+/g,'').trim()}\ndocument.addEventListener('input',event=>{const field=event.target;if(field instanceof HTMLInputElement&&['moContact','oeContact'].includes(field.id)){const cleaned=normalizeCustomerContact(field.value);if(field.value!==cleaned){const start=field.selectionStart,end=field.selectionEnd,removedBefore=(field.value.slice(0,start).match(/[\\s-]/g)||[]).length;field.value=cleaned;const position=Math.max(0,start-removedBefore);field.setSelectionRange(position,position);}}});\nfunction openManualOrder(){
+function normalizeCustomerContact(value){return String(value??'').replace(/[\\s-]+/g,'').trim()}
+document.addEventListener('input',event=>{const field=event.target;if(field instanceof HTMLInputElement&&['moContact','oeContact'].includes(field.id)){const cleaned=normalizeCustomerContact(field.value);if(field.value!==cleaned){const start=field.selectionStart,end=field.selectionEnd,removedBefore=(field.value.slice(0,start).match(/[\\s-]/g)||[]).length;field.value=cleaned;const position=Math.max(0,start-removedBefore);field.setSelectionRange(position,position);}}});
+function openManualOrder(){
  let modal=$('manualOrderModal');
  if(!modal){
   modal=document.createElement('div');modal.id='manualOrderModal';modal.className='product-modal hidden';
